@@ -4,6 +4,8 @@ function charOk(exp,got,lang){
   exp=norm(exp);got=norm(got);
   if(exp===got)return true;
   if(lang==='ru'&&((exp==='ё'&&got==='е')||(exp==='Ё'&&got==='Е')))return true;
+  /* заглавные с диакритикой неудобно набирать на AZERTY: É можно ввести как E */
+  if(lang==='fr'&&exp!==exp.toLowerCase()&&RELAX[exp]===got)return true;
   if(!S.settings.strict&&RELAX[exp]===got)return true;
   return false;
 }
@@ -33,7 +35,7 @@ document.addEventListener('keydown',e=>{
 const tapHint=()=>h('div',{class:'taphint',onclick:()=>FIELD.focus()},T('Нажми на фразу, чтобы открыть клавиатуру'));
 
 /* верная буква в неверном регистре: не считается опечаткой */
-function caseSlip(exp,got,lang){return !charOk(exp,got,lang)&&charOk(String(exp).toLowerCase(),String(got).toLowerCase(),lang);}
+function caseSlip(exp,got,lang){return !charOk(exp,got,lang)&&charOk(String(exp).toLowerCase(),String(got).toLowerCase(),lang)||!charOk(exp,got,lang)&&charOk(exp,String(got).toUpperCase(),lang);}
 const sameLetter=(exp,got,lang)=>charOk(exp,got,lang)||caseSlip(exp,got,lang);
 function makeTyper(o){
   const T={text:o.text,typed:'',errs:0,t0:null,locked:false,charErrs:{},spans:[],isSp:[]};
@@ -41,14 +43,16 @@ function makeTyper(o){
     o.line.textContent='';T.spans=[];T.isSp=[];
     const words=T.text.split(' ');
     const ac=o.lang==='de'?artClasses(words):[];
+    let wrap=null;
     words.forEach((w,wi)=>{
-      const wrap=document.createElement('span');wrap.className='w';
+      if(!wrap){wrap=document.createElement('span');wrap.className='w';o.line.append(wrap);}
       for(let i=0;i<w.length;i++){
         const s=document.createElement('span');s.textContent=w[i];s.dataset.g=ac[wi]||'';wrap.append(s);T.spans.push(s);T.isSp.push(false);
       }
-      o.line.append(wrap);
       if(wi<words.length-1){
-        const sp=document.createElement('span');sp.textContent=' ';o.line.append(sp);T.spans.push(sp);T.isSp.push(true);
+        const sp=document.createElement('span');sp.textContent=' ';T.spans.push(sp);T.isSp.push(true);
+        /* французский: «va ?» переносится целиком */
+        if(/^[?!:;]/.test(words[wi+1]))wrap.append(sp);else{o.line.append(sp);wrap=null;}
       }
     });
   }
@@ -107,6 +111,8 @@ function makeTyper(o){
     const del=old.length-p;let ins=v.slice(p);
     if(!del&&!ins)return;
     if(e&&e.isComposing&&/^[¨´`^~˚]$/.test(ins))return; /* мёртвая клавиша: ждём букву */
+    /* œ можно набрать как o, e: после o ждём вторую букву */
+    if(o.lang==='fr'&&!del&&/^o$/i.test(ins)&&/œ/i.test(T.text[T.typed.length]||''))return;
     FB=v;
     if(T.locked)return;
     if(del){
@@ -119,7 +125,13 @@ function makeTyper(o){
         ins=tail;
       }else if(n){T.typed=T.typed.slice(0,T.typed.length-n);o.onBack&&o.onBack();}
     }
-    for(const ch of ins){const before=T.typed.length;T.press(ch);FC.push(T.typed.length-before);}
+    const chars=[...ins];
+    for(let i=0;i<chars.length;i++){
+      let ch=chars[i],pair=false;
+      const want=T.text[T.typed.length]||'';
+      if(o.lang==='fr'&&/œ/i.test(want)&&/o/i.test(ch)&&/e/i.test(chars[i+1]||'')){ch=ch==='O'?'Œ':'œ';pair=true;i++;}
+      const before=T.typed.length;T.press(ch);FC.push(T.typed.length-before);if(pair)FC.push(0);
+    }
     if(!(e&&e.isComposing)&&FIELD.selectionStart!==FIELD.value.length){try{FIELD.setSelectionRange(FIELD.value.length,FIELD.value.length);}catch(x){}}
     T.paint();
     if(T.typed.length>=T.text.length){

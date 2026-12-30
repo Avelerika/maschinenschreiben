@@ -34,6 +34,7 @@ function viewTrain(){
       c.e.chase?h('span',{class:'tag bad',style:'margin-top:6px'},T('повтор')):null
     ),
     line,status,tapHint(),
+    isWip(p)?h('p',{style:'text-align:center'},h('span',{class:'tag ai'},T('В разработке'))):null,
     p.target==='de'?artTable():null,
     kb?kb.el:null,
     h('div',{class:'acts',onmousedown:e=>e.preventDefault()},

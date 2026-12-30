@@ -42,7 +42,7 @@ function viewHome(){
   );
   const out=[hero];
   if(p){
-    out.push(dashboard());
+    out.push(wipTag(p),dashboard());
     out.push(h('section',{class:'sec'},
       h('div',{class:'cardline'},
         h('div',{class:'kv'},
@@ -88,7 +88,7 @@ function viewHome(){
       [["Цветные артикли","Colour-coded articles","Bunte Artikel"],
        ["Der синий, das зелёный, die розовый, множественное фиолетовое. Род видно, а не угадываешь.","Der is blue, das green, die pink, plural purple. See the gender, stop guessing.","Der blau, das grün, die pink, Plural lila. Genus sehen statt raten."]],
       [["Умная клавиатура","Smart keyboard","Schlaue Tastatur"],
-       ["Раскладки DE, EN и RU, Mac или Windows. Может тихонько подсказать следующую клавишу.","DE, EN and RU layouts, Mac or Windows. Can quietly hint the next key.","DE-, EN- und RU-Layout, Mac oder Windows. Flüstert dir auf Wunsch die nächste Taste."]],
+       ["Раскладки DE, EN, RU и FR, Mac или Windows. Может тихонько подсказать следующую клавишу.","DE, EN, RU and FR layouts, Mac or Windows. Can quietly hint the next key.","DE-, EN-, RU- und FR-Layout, Mac oder Windows. Flüstert dir auf Wunsch die nächste Taste."]],
       [["Тысячи слов и фраз","Thousands of words and phrases","Tausende Wörter und Sätze"],
        ["По уровням и темам: от канцелярита до интернет-споров.","Sorted by level and topic: from office-speak to internet fights.","Nach Stufe und Thema: vom Amtsdeutsch bis zum Internetstreit."]],
       [["Знает, когда хватит","Knows when to stop","Weiß, wann Schluss ist"],

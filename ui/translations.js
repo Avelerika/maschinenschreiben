@@ -1,6 +1,10 @@
 /* Переводы интерфейса: одна строка на фразу */
 const LANG=(()=>{try{return localStorage.getItem('msb-ui')||'ru';}catch(e){return 'ru';}})();
 const I18N={
+"в разработке":{"en": "in development", "de": "in Entwicklung"},
+"В разработке":{"en": "In development", "de": "In Entwicklung"},
+"Французский пока в разработке: доступны только уровни A0 и A1 и часть тем.":{"en": "French is still in development: only levels A0 and A1 and some topics are available.", "de": "Französisch ist noch in Entwicklung: nur A0, A1 und einige Themen sind verfügbar."},
+"Французские буквы удобнее набирать в системной раскладке «Французская». Без неё выключи «Строгие спецсимволы» и печатай e вместо é, c вместо ç. œ можно набрать как oe.":{"en": "French letters are easiest with the French system layout. Without it, turn off strict special characters and type e for é, c for ç. œ can be typed as oe.", "de": "Am einfachsten geht es mit dem französischen Systemlayout. Sonst die Sonderzeichen-Pflicht ausschalten und e statt é, c statt ç tippen. œ geht als oe."},
 "Повседневное":{"en":"Everyday","de":"Alltag"},
 "Интернет и споры":{"en":"Internet & debates","de":"Internet & Debatten"},
 "Работа и переписка":{"en":"Work & mail","de":"Arbeit & Mails"},
@@ -233,7 +237,7 @@ const I18N={
 "«Контрольный выстрел»":{"en":"Control shot","de":"Kontrollschuss"},
 "Слово с ошибкой внезапно возвращается позже в том же раунде, без предупреждения.":{"en":"A missed word suddenly returns in the same round.","de":"Ein Fehlerwort kehrt in derselben Runde plötzlich zurück."},
 "Слово исчезает через 3 секунды после появления. Печатаешь по памяти.":{"en":"The word hides after 3 seconds. Type from memory.","de":"Das Wort verschwindet nach 3 Sekunden. Tippe aus dem Gedächtnis."},
-"Требовать ä, ö, ü, ß и ё. Если выключить, достаточно a, o, u, s и е.":{"en":"Require ä, ö, ü, ß and ё. If off, a, o, u, s and е are enough.","de":"ä, ö, ü, ß und ё verlangen. Sonst reichen a, o, u, s und е."},
+"Требовать ä, ö, ü, ß, ё и французские é, è, ç. Если выключить, достаточно букв без значков.":{"en":"Require ä, ö, ü, ß, ё and French é, è, ç. If off, plain letters are enough.","de":"ä, ö, ü, ß, ё und französische é, è, ç verlangen. Sonst reichen Buchstaben ohne Zeichen."},
 "Раскладка языка, который ты тренируешь. Нажатая клавиша подсвечивается зелёным, если всё верно, и оранжевым при опечатке.":{"en":"Layout of your target language. Keys light green or orange.","de":"Layout der Lernsprache. Tasten leuchten grün oder orange."},
 "Показывать кнопки ä ö ü ß и ё под строкой печати.":{"en":"Show ä ö ü ß and ё buttons under the line.","de":"Tasten ä ö ü ß und ё anzeigen."},
 "Слов в уроке":{"en":"Words per lesson","de":"Wörter pro Lektion"},

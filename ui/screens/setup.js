@@ -61,6 +61,7 @@ function viewPrefs(s){
 
 function viewSetup(){
   const s=ui.setup;
+  if(isWip(s)&&!WIP_LEVELS.includes(s.level))s.level='A1';
   const steps=h('div',{class:'steps'},[1,2,3,4].map(i=>h('span',{class:i<=s.step?'on':''})));
   const wrap=h('section',null,steps);
   wrap.append=(...k)=>Element.prototype.append.apply(wrap,k.filter(x=>x!=null&&x!==false));
@@ -74,19 +75,20 @@ function viewSetup(){
       h('div',{class:'two'},
         h('div',{class:'field'},h('label',{for:'s-native'},T('Мой родной язык')),
           h('select',{id:'s-native',onchange:e=>{s.native=e.target.value;if(s.target===s.native)s.target=Object.keys(LANGS).find(k=>k!==s.native);render();}},
-            Object.keys(LANGS).map(k=>h('option',{value:k,selected:k===s.native},LANGS[k])))),
+            Object.keys(LANGS).map(k=>h('option',{value:k,selected:k===s.native},langName(k))))),
         h('div',{class:'field'},h('label',{for:'s-target'},T('Хочу печатать и учить')),
-          h('select',{id:'s-target',onchange:e=>{s.target=e.target.value;}},
-            tl.map(k=>h('option',{value:k,selected:k===s.target},LANGS[k]))))
+          h('select',{id:'s-target',onchange:e=>{s.target=e.target.value;render();}},
+            tl.map(k=>h('option',{value:k,selected:k===s.target},langName(k)))))
       ),
       h('div',{class:'field'},h('label',{for:'s-level'},T('Мой нынешний уровень языка')),
         h('select',{id:'s-level',onchange:e=>{s.level=e.target.value;}},
-          LEVELS.map(l=>h('option',{value:l[0],selected:l[0]===s.level},l[1])))),
-      h('div',{class:'acts'},h('button',{class:'btn',onclick:()=>{s.step=2;render();}},T('Дальше')))
+          levelsFor(s).map(l=>h('option',{value:l[0],selected:l[0]===s.level},l[1])))),
+      wipTag(s),
+      h('div',{class:'acts'},h('button',{class:'btn',onclick:()=>{fitWip(s);s.step=2;render();}},T('Дальше')))
     );
   }else if(s.step===2){
     const chips=h('div',{class:'chips',role:'group','aria-label':T('Цели')},
-      GOALS.map(g=>h('button',{type:'button',class:'chip','aria-pressed':s.goals.includes(g)?'true':'false',onclick:()=>{
+      goalsFor(s).map(g=>h('button',{type:'button',class:'chip','aria-pressed':s.goals.includes(g)?'true':'false',onclick:()=>{
         s.goals=s.goals.includes(g)?s.goals.filter(x=>x!==g):s.goals.concat(g);render();}},CATS[g])));
     wrap.append(
       h('h2',{style:'margin-top:18px;font-size:22px;font-weight:800'},T('Зачем тебе язык?')),

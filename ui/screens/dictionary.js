@@ -18,7 +18,7 @@ function artTable(){
 function viewDict(){
   if(!S.profile)return viewNoProfile();
   const p=S.profile;
-  const all=byGoals(poolAll()).sort((a,b)=>ORDER.indexOf(a.cefr)-ORDER.indexOf(b.cefr)||a.cat.localeCompare(b.cat)||textOf(a,S.profile.target).replace(/^(der|die|das|to|a|an|the) /i,'').localeCompare(textOf(b,S.profile.target).replace(/^(der|die|das|to|a|an|the) /i,''),S.profile.target));
+  const all=byGoals(poolAll()).sort((a,b)=>ORDER.indexOf(a.cefr)-ORDER.indexOf(b.cefr)||a.cat.localeCompare(b.cat)||textOf(a,S.profile.target).replace(/^((der|die|das|to|a|an|the|le|la|les) |l')/i,'').localeCompare(textOf(b,S.profile.target).replace(/^((der|die|das|to|a|an|the|le|la|les) |l')/i,''),S.profile.target));
   const cats=['all'].concat(Array.from(new Set(all.map(x=>x.cat))));
   const q=ui.dictQ.trim().toLowerCase();
   const found=all.filter(it=>(ui.dictCat==='all'||it.cat===ui.dictCat)&&(!q||textOf(it,p.native).toLowerCase().includes(q)||textOf(it,p.target).toLowerCase().includes(q)));
@@ -27,6 +27,7 @@ function viewDict(){
   const search=h('input',{type:'search',id:'dq',placeholder:T('Поиск по словарю'),'aria-label':T('Поиск по словарю'),value:ui.dictQ});
   search.oninput=()=>{ui.dictQ=search.value;const pos=search.selectionStart;render();const n=document.getElementById('dq');if(n){n.focus();n.setSelectionRange(pos,pos);}};
   const out=[
+    wipTag(p),
     h('h2',{style:'font-size:24px;font-weight:800;letter-spacing:-.02em'},T('Словарь')),
     h('p',{class:'sub',style:'color:var(--muted)'},all.length+' '+pl(all.length,[T('слово или фраза'),T('слова и фразы'),T('слов и фраз')])+T(' в твоём наборе (')+LANGS[p.native]+' → '+LANGS[p.target]+')'),
     h('p',{class:'sub',style:'color:var(--muted);margin-top:4px'},T('Фразеологизмы и пословицы подобраны по смыслу, а не дословно.')),

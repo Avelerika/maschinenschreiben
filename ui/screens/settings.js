@@ -1,6 +1,7 @@
 'use strict';
 /* продвинутая настройка: тест → функции → повторный тест */
 const LONG={de:'Heute lerne ich neue Wörter. Die Übung dauert nur wenige Minuten. Mit jeder Zeile wird das Tippen ein bisschen leichter.',
+fr:'Aujourd\'hui, j\'apprends de nouveaux mots. L\'exercice ne dure que quelques minutes. À chaque ligne, la frappe devient un peu plus facile.',
 en:'Today I am learning new words. The exercise takes only a few minutes. With every line, typing gets a little easier.',
 ru:'Сегодня я учу новые слова. Упражнение занимает всего несколько минут. С каждой строкой печатать становится немного легче.'};
 function openAdv(){
@@ -9,6 +10,7 @@ function openAdv(){
   go('adv');
 }
 function commitAdv(){
+  fitWip(ui.ad.p);
   const d=ui.ad.p,lv=LEVELS.find(l=>l[0]===d.level)[2];
   if(!S.profile||S.profile.target!==d.target||S.startLevel!==lv){S.startLevel=lv;S.unlocked=lv;S.levelRounds=0;}
   S.profile=Object.assign({},d,{goals:d.goals.slice()});save();
@@ -16,9 +18,9 @@ function commitAdv(){
 const pill=(label,on,fn)=>h('button',{type:'button',class:'chip','aria-pressed':on?'true':'false',onclick:fn},label);
 const pillRow=(title,opts,cur,fn)=>h('div',{class:'set'},h('div',{class:'t'},title),h('div',{class:'chips'},opts.map(o=>pill(o[1],cur===o[0],()=>{fn(o[0]);render();}))));
 function langRows(){
-  const d=ui.ad.p,langs=Object.entries(LANGS);
+  const d=ui.ad.p,langs=Object.keys(LANGS).map(k=>[k,langName(k)]);
   return [pillRow(T('Мой родной'),langs,d.native,v=>{d.native=v;if(d.target===v)d.target=v==='de'?'en':'de';}),
-    pillRow(T('Хочу печатать'),langs.filter(l=>l[0]!==d.native),d.target,v=>{d.target=v;})];
+    pillRow(T('Хочу печатать'),langs.filter(l=>l[0]!==d.native),d.target,v=>{d.target=v;}),wipTag(d)].filter(Boolean);
 }
 function typeTest(done){
   const lang=ui.ad.p.target,log=[];
@@ -37,8 +39,8 @@ function typeTest(done){
 function panel(){
   const tab=ui.ad.tab,d=ui.ad.p;
   if(tab===0)return langRows().concat([
-    pillRow(T('Мой нынешний'),LEVELS.map(l=>[l[0],l[0]]),d.level,v=>{d.level=v;commitAdv();}),
-    h('div',{class:'set'},h('div',{class:'t'},T('Цели')),h('div',{class:'chips'},GOALS.map(g=>pill(CATS[g],d.goals.includes(g),()=>{
+    pillRow(T('Мой нынешний'),levelsFor(d).map(l=>[l[0],l[0]]),d.level,v=>{d.level=v;commitAdv();}),
+    h('div',{class:'set'},h('div',{class:'t'},T('Цели')),h('div',{class:'chips'},goalsFor(d).map(g=>pill(CATS[g],d.goals.includes(g),()=>{
       d.goals=d.goals.includes(g)?d.goals.filter(x=>x!==g):d.goals.concat(g);if(!d.goals.length)d.goals=[g];commitAdv();render();}))))]);
   /* остальные вкладки берут те же блоки, что и «Настройки» */
   const box=h('div',null,viewSettings()),head=box.querySelectorAll('h3.grp')[tab],out=[];
@@ -112,8 +114,8 @@ function viewSettings(){
       toggle('fatigueOn',T('Остановка при усталости'),T('Если в последних новых фразах (10, в коротком уроке 5) опечаток выше твоей нормы на выбранный порог, урок заканчивается. ')+normText),
       h('div',{class:'set'},h('div',null,h('div',{class:'t',id:'lab-fat'},T('Порог усталости')),h('div',{class:'d'},T('На сколько процентных пунктов доля фраз с опечатками должна превысить норму.'))),fat),
       h('h3',{class:'grp'},T('Клавиатура и набор')),
-      h('div',{class:'set'},h('div',null,h('div',{class:'t'},T('Раскладка на устройстве')),h('div',{class:'d'},T('Выбери раскладку, которой печатаешь: экранная клавиатура покажет именно её.'))),h('div',{class:'chips'},[['auto',T('Как язык тренировки')],['de','Deutsch (QWERTZ)'],['en','English (US)'],['ru','Русская']].map(o=>h('button',{type:'button',class:'chip','aria-pressed':(S.settings.layout||'auto')===o[0]?'true':'false',onclick:()=>{S.settings.layout=o[0];save();render();}},o[1])))),
-      toggle('strict',T('Строгие спецсимволы'),T('Требовать ä, ö, ü, ß и ё. Если выключить, достаточно a, o, u, s и е.')),
+      h('div',{class:'set'},h('div',null,h('div',{class:'t'},T('Раскладка на устройстве')),h('div',{class:'d'},T('Выбери раскладку, которой печатаешь: экранная клавиатура покажет именно её.'))),h('div',{class:'chips'},[['auto',T('Как язык тренировки')],['de','Deutsch (QWERTZ)'],['en','English (US)'],['ru','Русская'],['fr','Français (AZERTY)']].map(o=>h('button',{type:'button',class:'chip','aria-pressed':(S.settings.layout||'auto')===o[0]?'true':'false',onclick:()=>{S.settings.layout=o[0];save();render();}},o[1])))),
+      toggle('strict',T('Строгие спецсимволы'),T('Требовать ä, ö, ü, ß, ё и французские é, è, ç. Если выключить, достаточно букв без значков.')),
       toggle('kb',T('Клавиатура на экране'),T('Раскладка языка, который ты тренируешь. Нажатая клавиша подсвечивается зелёным, если всё верно, и оранжевым при опечатке.')),
       toggle('nexthint',T('Подсказка следующей клавиши'),T('На экранной клавиатуре слегка подсвечивается клавиша, которую нажать следующей. Пока фраза скрыта, подсказки нет.')),
       h('div',{class:'set'},h('div',null,h('div',{class:'t'},T('Система')),h('div',{class:'d'},T('Расположение знаков препинания на Mac и Windows может отличаться.'))),h('div',{class:'chips'},[['mac','Mac'],['win','Windows']].map(o=>h('button',{type:'button',class:'chip','aria-pressed':(isMac()?'mac':'win')===o[0]?'true':'false',onclick:()=>{S.settings.os=o[0];save();render();}},o[1])))),
