@@ -1,9 +1,10 @@
 /* Словарь: Медицина. Запись: id, cat, lvl (1-3), ru, en, de, cefr.
+   fr (французский, в разработке) пока только у A0–A1.
    Новое слово: добавь объект в конец списка. */
 window.MSB_WORDS=(window.MSB_WORDS||[]).concat([
-{"id": "d-922ad588c8", "cat": "health", "lvl": 1, "ru": "Сон", "en": "Sleep", "de": "Der Schlaf", "ex": {"en": "I need more sleep.", "ru": "Мне нужно больше спать.", "de": "Ich brauche mehr Schlaf."}, "cefr": "A0"},
-{"id": "d-46468b4a1e", "cat": "health", "lvl": 1, "ru": "Лекарство", "en": "Medicine", "de": "Das Medikament", "ex": {"en": "Take the medicine with water.", "ru": "Принимай лекарство с водой.", "de": "Nimm das Medikament mit Wasser ein."}, "cefr": "A1"},
-{"id": "d-96f4b3a4cb", "cat": "health", "lvl": 1, "ru": "Врач", "en": "Doctor", "de": "Der Arzt", "ex": {"en": "I need to see a doctor.", "ru": "Мне нужно обратиться к врачу.", "de": "Ich muss zum Arzt."}, "cefr": "A1"},
+{"id": "d-922ad588c8", "cat": "health", "lvl": 1, "ru": "Сон", "en": "Sleep", "de": "Der Schlaf", "ex": {"en": "I need more sleep.", "ru": "Мне нужно больше спать.", "de": "Ich brauche mehr Schlaf."}, "fr": "Le sommeil", "cefr": "A0"},
+{"id": "d-46468b4a1e", "cat": "health", "lvl": 1, "ru": "Лекарство", "en": "Medicine", "de": "Das Medikament", "ex": {"en": "Take the medicine with water.", "ru": "Принимай лекарство с водой.", "de": "Nimm das Medikament mit Wasser ein."}, "fr": "Le médicament", "cefr": "A1"},
+{"id": "d-96f4b3a4cb", "cat": "health", "lvl": 1, "ru": "Врач", "en": "Doctor", "de": "Der Arzt", "ex": {"en": "I need to see a doctor.", "ru": "Мне нужно обратиться к врачу.", "de": "Ich muss zum Arzt."}, "fr": "Le médecin", "cefr": "A1"},
 {"id": "d-d710eaf98d", "cat": "health", "lvl": 2, "ru": "Здоровье и благополучие", "en": "Wellness", "de": "Das Wohlbefinden", "cefr": "B1"},
 {"id": "d-2dccd7d43d", "cat": "health", "lvl": 2, "ru": "Чувство насыщения", "en": "Fullness", "de": "Das Sättigungsgefühl", "cefr": "B1"},
 {"id": "d-cad6df1551", "cat": "health", "lvl": 1, "ru": "Крем", "en": "Cream", "de": "Die Creme", "cefr": "A2"},
@@ -80,14 +81,14 @@ window.MSB_WORDS=(window.MSB_WORDS||[]).concat([
 {"id": "d-fe94478db4", "cat": "health", "lvl": 1, "ru": "Частная клиника", "en": "Private clinic", "de": "Die Privatklinik", "cefr": "A2"},
 {"id": "d-78a6ab5286", "cat": "health", "lvl": 1, "ru": "Облегчение боли", "en": "Pain relief", "de": "Die Schmerzlinderung", "cefr": "A2"},
 {"id": "d-aad99b3c79", "cat": "health", "lvl": 1, "ru": "Количество шагов", "en": "Step count", "de": "Die Schrittzahl", "cefr": "A2"},
-{"id": "d-d598096ddb", "cat": "health", "lvl": 1, "ru": "Настроение", "en": "Mood", "de": "Die Stimmung", "cefr": "A1"},
+{"id": "d-d598096ddb", "cat": "health", "lvl": 1, "ru": "Настроение", "en": "Mood", "de": "Die Stimmung", "fr": "L'humeur", "cefr": "A1"},
 {"id": "d-865d474165", "cat": "health", "lvl": 1, "ru": "Запись на приём", "en": "Appointment booking", "de": "Die Terminbuchung", "cefr": "A2"},
 {"id": "d-a4da1db0ec", "cat": "health", "lvl": 1, "ru": "Сеанс терапии", "en": "Therapy session", "de": "Die Therapiesitzung", "cefr": "A2"},
 {"id": "d-5c02e9ef16", "cat": "health", "lvl": 1, "ru": "Шаги за день", "en": "Daily steps", "de": "Die täglichen Schritte", "cefr": "A2"},
 {"id": "d-71a61d516a", "cat": "health", "lvl": 1, "ru": "Страховая карта", "en": "Insurance card", "de": "Die Versichertenkarte", "cefr": "A2"},
 {"id": "d-278bd2419b", "cat": "health", "lvl": 1, "ru": "Время ожидания", "en": "Waiting time", "de": "Die Wartezeit", "cefr": "A2"},
 {"id": "d-0c37860c24", "cat": "health", "lvl": 1, "ru": "Государственная клиника", "en": "Public clinic", "de": "Die öffentliche Klinik", "cefr": "A2"},
-{"id": "d-a9e1105ca1", "cat": "health", "lvl": 1, "ru": "Упражнение", "en": "Exercise", "de": "Die Übung", "ex": {"en": "Regular exercise helps.", "ru": "Регулярная физическая активность помогает.", "de": "Regelmäßige Bewegung hilft."}, "cefr": "A1"},
+{"id": "d-a9e1105ca1", "cat": "health", "lvl": 1, "ru": "Упражнение", "en": "Exercise", "de": "Die Übung", "ex": {"en": "Regular exercise helps.", "ru": "Регулярная физическая активность помогает.", "de": "Regelmäßige Bewegung hilft."}, "fr": "L'exercice", "cefr": "A1"},
 {"id": "d-3f2ce5b282", "cat": "health", "lvl": 1, "ru": "Аптечка первой помощи", "en": "First aid kit", "de": "Der Erste-Hilfe-Kasten", "cefr": "A2"},
 {"id": "d-85299d9d44", "cat": "health", "lvl": 1, "ru": "Дистанция ходьбы", "en": "Walking distance", "de": "Die Gehstrecke", "cefr": "A2"},
 {"id": "d-d7e9ea5e87", "cat": "health", "lvl": 1, "ru": "Снижение веса", "en": "Weight loss", "de": "Die Gewichtsabnahme", "cefr": "A2"},

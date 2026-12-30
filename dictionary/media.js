@@ -1,13 +1,14 @@
 /* Словарь: СМИ. Запись: id, cat, lvl (1-3), ru, en, de, cefr.
+   fr (французский, в разработке) пока только у A0–A1.
    Новое слово: добавь объект в конец списка. */
 window.MSB_WORDS=(window.MSB_WORDS||[]).concat([
-{"id": "d-f8739b3e06", "cat": "media", "lvl": 1, "ru": "Игра", "en": "Game", "de": "Das Spiel", "ex": {"en": "Let's play a game.", "ru": "Давай сыграем в игру.", "de": "Lass uns ein Spiel spielen."}, "cefr": "A0"},
-{"id": "d-b121484b4a", "cat": "media", "lvl": 1, "ru": "Команда", "en": "Team", "de": "Das Team", "cefr": "A1"},
-{"id": "d-ed2b428b13", "cat": "media", "lvl": 1, "ru": "Игрок", "en": "Player", "de": "Der Spieler", "ex": {"en": "The player won.", "ru": "Игрок победил.", "de": "Der Spieler hat gewonnen."}, "cefr": "A1"},
-{"id": "d-df66a941b3", "cat": "media", "lvl": 1, "ru": "Персонаж", "en": "Character", "de": "Die Figur", "ex": {"en": "Choose a character.", "ru": "Выбери персонажа.", "de": "Wähle einen Charakter."}, "cefr": "A1"},
-{"id": "d-e224c06e02", "cat": "media", "lvl": 1, "ru": "Читать далее", "en": "Read more", "de": "Weiterlesen", "cefr": "A1"},
-{"id": "d-f10175b23b", "cat": "media", "lvl": 1, "ru": "Навык", "en": "Skill", "de": "Die Fähigkeit", "ex": {"en": "This skill is useful.", "ru": "Этот навык полезен.", "de": "Diese Fähigkeit ist nützlich."}, "cefr": "A1"},
-{"id": "d-55b949b854", "cat": "media", "lvl": 1, "ru": "Повтор", "en": "Replay", "de": "Die Wiederholung", "cefr": "A1"},
+{"id": "d-f8739b3e06", "cat": "media", "lvl": 1, "ru": "Игра", "en": "Game", "de": "Das Spiel", "ex": {"en": "Let's play a game.", "ru": "Давай сыграем в игру.", "de": "Lass uns ein Spiel spielen."}, "fr": "Le jeu", "cefr": "A0"},
+{"id": "d-b121484b4a", "cat": "media", "lvl": 1, "ru": "Команда", "en": "Team", "de": "Das Team", "fr": "L'équipe", "cefr": "A1"},
+{"id": "d-ed2b428b13", "cat": "media", "lvl": 1, "ru": "Игрок", "en": "Player", "de": "Der Spieler", "ex": {"en": "The player won.", "ru": "Игрок победил.", "de": "Der Spieler hat gewonnen."}, "fr": "Le joueur", "cefr": "A1"},
+{"id": "d-df66a941b3", "cat": "media", "lvl": 1, "ru": "Персонаж", "en": "Character", "de": "Die Figur", "ex": {"en": "Choose a character.", "ru": "Выбери персонажа.", "de": "Wähle einen Charakter."}, "fr": "Le personnage", "cefr": "A1"},
+{"id": "d-e224c06e02", "cat": "media", "lvl": 1, "ru": "Читать далее", "en": "Read more", "de": "Weiterlesen", "fr": "Lire la suite", "cefr": "A1"},
+{"id": "d-f10175b23b", "cat": "media", "lvl": 1, "ru": "Навык", "en": "Skill", "de": "Die Fähigkeit", "ex": {"en": "This skill is useful.", "ru": "Этот навык полезен.", "de": "Diese Fähigkeit ist nützlich."}, "fr": "La compétence", "cefr": "A1"},
+{"id": "d-55b949b854", "cat": "media", "lvl": 1, "ru": "Повтор", "en": "Replay", "de": "Die Wiederholung", "fr": "Le replay", "cefr": "A1"},
 {"id": "d-fec61a9b86", "cat": "media", "lvl": 2, "ru": "Сборка персонажа", "en": "Build", "de": "Der Build", "cefr": "B2"},
 {"id": "d-dc277e2c98", "cat": "media", "lvl": 2, "ru": "Коллекционный предмет", "en": "Collectible", "de": "Das Sammelobjekt", "cefr": "B1"},
 {"id": "d-7fde0185fb", "cat": "media", "lvl": 2, "ru": "Насыщенность цвета", "en": "Saturation", "de": "Die Farbsättigung", "cefr": "B2"},

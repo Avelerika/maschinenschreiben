@@ -1,4 +1,5 @@
 /* Словарь: Работа и переписка. Запись: id, cat, lvl (1-3), ru, en, de, cefr.
+   fr (французский, в разработке) пока только у A0–A1.
    Новое слово: добавь объект в конец списка. */
 window.MSB_WORDS=(window.MSB_WORDS||[]).concat([
 {"id": "w01", "cat": "work", "lvl": 1, "ru": "С уважением", "en": "Kind regards", "de": "Mit freundlichen Grüßen"},
@@ -14,10 +15,10 @@ window.MSB_WORDS=(window.MSB_WORDS||[]).concat([
 {"id": "w11", "cat": "work", "lvl": 3, "ru": "Давайте назначим встречу", "en": "Let us schedule a meeting", "de": "Lassen Sie uns einen Termin vereinbaren", "cefr": "B1"},
 {"id": "w12", "cat": "work", "lvl": 3, "ru": "Я свяжусь с вами на следующей неделе", "en": "I will get back to you next week", "de": "Ich melde mich nächste Woche bei Ihnen", "cefr": "B1"},
 {"id": "w13", "cat": "work", "lvl": 3, "ru": "Прошу подтвердить получение", "en": "Please confirm receipt", "de": "Bitte bestätigen Sie den Erhalt"},
-{"id": "d-770a1bb07d", "cat": "work", "lvl": 1, "ru": "Работа", "en": "Work", "de": "Die Arbeit", "ex": {"en": "I have a lot of work.", "ru": "У меня много работы.", "de": "Ich habe viel Arbeit."}, "cefr": "A0"},
-{"id": "d-90e5e32adb", "cat": "work", "lvl": 1, "ru": "Адрес электронной почты", "en": "Email address", "de": "Die E-Mail-Adresse", "cefr": "A1"},
-{"id": "d-92a1f8b4d4", "cat": "work", "lvl": 1, "ru": "Номер телефона", "en": "Phone number", "de": "Die Telefonnummer", "cefr": "A1"},
-{"id": "d-b942487ac9", "cat": "work", "lvl": 1, "ru": "Встреча", "en": "Meeting", "de": "Die Besprechung", "ex": {"en": "The meeting starts at ten.", "ru": "Совещание начинается в десять.", "de": "Die Besprechung beginnt um zehn."}, "cefr": "A1"},
+{"id": "d-770a1bb07d", "cat": "work", "lvl": 1, "ru": "Работа", "en": "Work", "de": "Die Arbeit", "ex": {"en": "I have a lot of work.", "ru": "У меня много работы.", "de": "Ich habe viel Arbeit."}, "fr": "Le travail", "cefr": "A0"},
+{"id": "d-90e5e32adb", "cat": "work", "lvl": 1, "ru": "Адрес электронной почты", "en": "Email address", "de": "Die E-Mail-Adresse", "fr": "L'adresse e-mail", "cefr": "A1"},
+{"id": "d-92a1f8b4d4", "cat": "work", "lvl": 1, "ru": "Номер телефона", "en": "Phone number", "de": "Die Telefonnummer", "fr": "Le numéro de téléphone", "cefr": "A1"},
+{"id": "d-b942487ac9", "cat": "work", "lvl": 1, "ru": "Встреча", "en": "Meeting", "de": "Die Besprechung", "ex": {"en": "The meeting starts at ten.", "ru": "Совещание начинается в десять.", "de": "Die Besprechung beginnt um zehn."}, "fr": "La réunion", "cefr": "A1"},
 {"id": "d-b4d9094161", "cat": "work", "lvl": 3, "ru": "Увольнение", "en": "Dismissal", "de": "Die Entlassung", "cefr": "B1"},
 {"id": "d-ad697065ee", "cat": "work", "lvl": 1, "ru": "Личный помощник", "en": "Personal assistant", "de": "Der persönliche Assistent", "cefr": "A2"},
 {"id": "d-9f91de6f3b", "cat": "work", "lvl": 1, "ru": "Инструкция по безопасности", "en": "Safety instruction", "de": "Der Sicherheitshinweis", "cefr": "A2"},
@@ -34,7 +35,7 @@ window.MSB_WORDS=(window.MSB_WORDS||[]).concat([
 {"id": "d-7231ca2ce9", "cat": "work", "lvl": 1, "ru": "Удалённая команда", "en": "Remote team", "de": "Das Remote-Team", "cefr": "A2"},
 {"id": "d-78bf0a2b44", "cat": "work", "lvl": 1, "ru": "Вакансия", "en": "Job opening", "de": "Das Stellenangebot", "cefr": "A2"},
 {"id": "d-9bb7bcdee9", "cat": "work", "lvl": 1, "ru": "Собеседование", "en": "Interview", "de": "Das Vorstellungsgespräch", "ex": {"en": "I have a job interview tomorrow.", "ru": "Завтра у меня собеседование.", "de": "Ich habe morgen ein Vorstellungsgespräch."}, "cefr": "A2"},
-{"id": "d-5627539d27", "cat": "work", "lvl": 1, "ru": "Цель", "en": "Target", "de": "Das Ziel", "ex": {"en": "Set a realistic target.", "ru": "Поставь реалистичную цель.", "de": "Setze dir ein realistisches Ziel."}, "cefr": "A1"},
+{"id": "d-5627539d27", "cat": "work", "lvl": 1, "ru": "Цель", "en": "Target", "de": "Das Ziel", "ex": {"en": "Set a realistic target.", "ru": "Поставь реалистичную цель.", "de": "Setze dir ein realistisches Ziel."}, "fr": "L'objectif", "cefr": "A1"},
 {"id": "d-242a670999", "cat": "work", "lvl": 1, "ru": "Статус задачи", "en": "Task status", "de": "Der Aufgabenstatus", "cefr": "A2"},
 {"id": "d-bb6a9d5598", "cat": "work", "lvl": 1, "ru": "Ссылка на встречу", "en": "Meeting link", "de": "Der Besprechungslink", "cefr": "A2"},
 {"id": "d-8e7a983104", "cat": "work", "lvl": 1, "ru": "Гибкий график", "en": "Flexible schedule", "de": "Der flexible Zeitplan", "cefr": "A2"},
@@ -46,7 +47,7 @@ window.MSB_WORDS=(window.MSB_WORDS||[]).concat([
 {"id": "d-6f886d38f9", "cat": "work", "lvl": 1, "ru": "Отменённая задача", "en": "Cancelled task", "de": "Die abgebrochene Aufgabe", "cefr": "A2"},
 {"id": "d-166bf55ae7", "cat": "work", "lvl": 1, "ru": "Выполненная задача", "en": "Completed task", "de": "Die abgeschlossene Aufgabe", "cefr": "A2"},
 {"id": "d-de4fef5bf2", "cat": "work", "lvl": 1, "ru": "Требования к вакансии", "en": "Job requirements", "de": "Die Anforderungen der Stelle", "cefr": "A2"},
-{"id": "d-bf760cd5c3", "cat": "work", "lvl": 1, "ru": "Задача", "en": "Task", "de": "Die Aufgabe", "ex": {"en": "I finished the task.", "ru": "Я закончил задачу.", "de": "Ich habe die Aufgabe erledigt."}, "cefr": "A1"},
+{"id": "d-bf760cd5c3", "cat": "work", "lvl": 1, "ru": "Задача", "en": "Task", "de": "Die Aufgabe", "ex": {"en": "I finished the task.", "ru": "Я закончил задачу.", "de": "Ich habe die Aufgabe erledigt."}, "fr": "La tâche", "cefr": "A1"},
 {"id": "d-c53d67a33b", "cat": "work", "lvl": 1, "ru": "Автоматический ответ", "en": "Automatic reply", "de": "Die automatische Antwort", "cefr": "A2"},
 {"id": "d-7cb4a0a056", "cat": "work", "lvl": 1, "ru": "Приглашение на событие", "en": "Event invitation", "de": "Die Einladung zu einer Veranstaltung", "cefr": "A2"},
 {"id": "d-8d7a936b82", "cat": "work", "lvl": 1, "ru": "Финальная версия", "en": "Final version", "de": "Die Endversion", "cefr": "A2"},

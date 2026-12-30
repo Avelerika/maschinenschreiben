@@ -1,8 +1,9 @@
 /* Словарь: Бизнес. Запись: id, cat, lvl (1-3), ru, en, de, cefr.
+   fr (французский, в разработке) пока только у A0–A1.
    Новое слово: добавь объект в конец списка. */
 window.MSB_WORDS=(window.MSB_WORDS||[]).concat([
-{"id": "d-09225f638e", "cat": "business", "lvl": 1, "ru": "Деньги", "en": "Money", "de": "Das Geld", "ex": {"en": "I need some money.", "ru": "Мне нужны деньги.", "de": "Ich brauche etwas Geld."}, "cefr": "A0"},
-{"id": "d-abca9e36ca", "cat": "business", "lvl": 1, "ru": "Продавать", "en": "Sell", "de": "verkaufen", "ex": {"en": "They sell used books.", "ru": "Они продают подержанные книги.", "de": "Sie verkaufen gebrauchte Bücher."}, "cefr": "A1"},
+{"id": "d-09225f638e", "cat": "business", "lvl": 1, "ru": "Деньги", "en": "Money", "de": "Das Geld", "ex": {"en": "I need some money.", "ru": "Мне нужны деньги.", "de": "Ich brauche etwas Geld."}, "fr": "L'argent", "cefr": "A0"},
+{"id": "d-abca9e36ca", "cat": "business", "lvl": 1, "ru": "Продавать", "en": "Sell", "de": "verkaufen", "ex": {"en": "They sell used books.", "ru": "Они продают подержанные книги.", "de": "Sie verkaufen gebrauchte Bücher."}, "fr": "Vendre", "cefr": "A1"},
 {"id": "d-8b2b89d16a", "cat": "business", "lvl": 2, "ru": "Погашение", "en": "Repayment", "de": "Die Rückzahlung", "cefr": "B2"},
 {"id": "d-8a7b6d0788", "cat": "business", "lvl": 2, "ru": "Плательщик", "en": "Payer", "de": "Der Zahler", "cefr": "B2"},
 {"id": "d-c145e155aa", "cat": "business", "lvl": 3, "ru": "Выброс", "en": "Outlier", "de": "Der Ausreißer", "ex": {"en": "Check whether the outlier is valid.", "ru": "Проверь, корректно ли это аномальное значение.", "de": "Prüfe, ob der Ausreißer gültig ist."}, "cefr": "B2"},

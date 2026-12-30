@@ -1,9 +1,10 @@
 /* Словарь: Право. Запись: id, cat, lvl (1-3), ru, en, de, cefr.
+   fr (французский, в разработке) пока только у A0–A1.
    Новое слово: добавь объект в конец списка. */
 window.MSB_WORDS=(window.MSB_WORDS||[]).concat([
-{"id": "d-ae63f385d1", "cat": "law", "lvl": 1, "ru": "Дата рождения", "en": "Date of birth", "de": "Das Geburtsdatum", "cefr": "A1"},
+{"id": "d-ae63f385d1", "cat": "law", "lvl": 1, "ru": "Дата рождения", "en": "Date of birth", "de": "Das Geburtsdatum", "fr": "La date de naissance", "cefr": "A1"},
 {"id": "d-d841866466", "cat": "law", "lvl": 2, "ru": "Арендатор", "en": "Tenant", "de": "Der Mieter", "ex": {"en": "The tenant reported a problem.", "ru": "Арендатор сообщил о проблеме.", "de": "Der Mieter meldete ein Problem."}, "cefr": "A2"},
-{"id": "d-1531518a3e", "cat": "law", "lvl": 2, "ru": "Права", "en": "Rights", "de": "Die Rechte", "ex": {"en": "Everyone has rights.", "ru": "У каждого есть права.", "de": "Jeder Mensch hat Rechte."}, "cefr": "A1"},
+{"id": "d-1531518a3e", "cat": "law", "lvl": 2, "ru": "Права", "en": "Rights", "de": "Die Rechte", "ex": {"en": "Everyone has rights.", "ru": "У каждого есть права.", "de": "Jeder Mensch hat Rechte."}, "fr": "Les droits", "cefr": "A1"},
 {"id": "d-8475761385", "cat": "law", "lvl": 2, "ru": "Продление", "en": "Renewal", "de": "Die Verlängerung", "cefr": "B1"},
 {"id": "d-fd6b43ffc2", "cat": "law", "lvl": 2, "ru": "Нотариус", "en": "Notary", "de": "Der Notar", "cefr": "B1"},
 {"id": "d-b59d4af08d", "cat": "law", "lvl": 3, "ru": "Нотариальное заверение", "en": "Notarization", "de": "Die Beglaubigung", "cefr": "B2"},

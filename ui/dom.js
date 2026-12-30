@@ -29,3 +29,6 @@ const dots=n=>'●'.repeat(n)+'○'.repeat(3-n);
 function textOf(it,lang){return it[lang]||'';}
 /* пометка для терминов без точного соответствия между языками и правовыми системами */
 function approxTag(it){return it.approx?h('span',{class:'tag',title:T('Переведено по ближайшему аналогу: в других странах значение может отличаться.')},T('≈ приблизительно')):null;}
+/* пометка языка «в разработке» */
+const langName=k=>LANGS[k]+(WIP_LANGS.includes(k)?' ('+T('в разработке')+')':'');
+const wipTag=p=>isWip(p)?h('p',null,h('span',{class:'tag ai'},T('В разработке')),' ',T('Французский пока в разработке: доступны только уровни A0 и A1 и часть тем.')):null;
