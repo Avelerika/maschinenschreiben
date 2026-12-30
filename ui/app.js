@@ -19,6 +19,7 @@ function render(){
     case 'choose':body=viewChoose();break;
     case 'adv':body=viewAdv();break;
     case 'setup':body=viewSetup();break;
+    case 'game':body=viewGame();break;
     case 'train':body=ui.round&&ui.cur?viewTrain():viewHome();break;
     case 'summary':body=viewSummary();break;
     case 'dict':body=viewDict();break;
@@ -33,6 +34,7 @@ function render(){
   /* фокус ставим синхронно внутри касания: иначе iOS не откроет клавиатуру */
   if(document.getElementById('line')&&ui.typer){document.body.classList.add('typing');FIELD.focus({preventScroll:true});}
   else{document.body.classList.remove('typing');FIELD.blur();}
+  const art=document.getElementById('art-in');if(art)art.focus({preventScroll:true});
 }
 
 /* ---------- запуск ---------- */

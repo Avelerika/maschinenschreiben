@@ -37,7 +37,8 @@ function viewHome(){
     h('div',{class:'row'},
       p?h('button',{class:'btn',onclick:()=>startRound('normal')},T('Старт')):h('button',{class:'btn',onclick:()=>go('choose')},T('Начать')),
       p?h('button',{class:'btn ghost',onclick:()=>go('choose')},T('Настроить урок')):null,
-      h('button',{class:'btn ghost',onclick:()=>p?go('dict'):go('setup')},T('Словарь'))
+      h('button',{class:'btn ghost',onclick:()=>p?go('dict'):go('setup')},T('Словарь')),
+      !p||p.target==='de'?h('button',{class:'btn ghost',onclick:()=>go('game')},'Der? Die?! DAS?!'):null
     )
   );
   const out=[hero];
